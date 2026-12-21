@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RAG Chat</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<div class="layout">
+<aside id="sidebar">
+  <div class="brand"><div class="logo">✳</div><span>RAG Chat<small>Document assistant</small></span><button class="icon mobile-close" id="closeSide" aria-label="Close sidebar">×</button></div>
+  <button class="new" id="newChat"><span>＋</span> New conversation</button>
+  <div class="history-label">CONVERSATIONS</div>
+  <nav id="history" aria-label="Conversations"></nav>
+  <div class="side-footer"><div class="status"><i id="dot"></i><span id="status">API not checked</span></div><button id="settings" class="settings">⚙ &nbsp; Connection settings</button></div>
+</aside>
+<main>
+  <header><button class="icon menu" id="menu" aria-label="Toggle sidebar">☰</button><div><strong>Document Q&A</strong><span class="header-sub">Answers from your PDF knowledge base</span></div><span class="model">Ollama · RAG</span></header>
+  <section id="conversation" aria-live="polite">
+    <div id="welcome" class="welcome"><div class="hero-mark">✳</div><h1>What would you like to know?</h1><p>Ask a question about your document.</p><div class="suggestions" id="suggestions">
+      <button>Summarize the document <span>↗</span></button><button>What are the key topics? <span>↗</span></button><button>Explain the main points <span>↗</span></button>
+    </div></div>
+    <div id="messages" class="messages"></div>
+  </section>
+  <div class="composer-area"><form id="form" class="composer"><textarea id="question" rows="1" placeholder="Ask your document anything…" aria-label="Ask a question" required></textarea><div class="composer-bottom"><span>PDF knowledge base</span><button id="send" type="submit" aria-label="Send question">↑</button></div></form><p class="footnote">Answers depend on the retrieved document content. Verify important information.</p></div>
+</main>
+</div>
+<dialog id="dialog"><form id="config"><div class="dialog-head"><h2>Connection settings</h2><button type="button" id="closeSettings" class="icon" aria-label="Close">×</button></div><label>API base URL<input id="url" type="url" required placeholder="http://127.0.0.1:8000"></label><small>Local FastAPI address or your Cloudflare tunnel URL (without /docs).</small><label>API key<input type="password" id="key" autocomplete="off" placeholder="Your X-API-Key"></label><small>The key is kept in memory for this tab only.</small><div id="configStatus" role="status"></div><div class="dialog-actions"><button type="button" class="secondary" id="check">Test connection</button><button type="submit" class="primary">Save settings</button></div></form></dialog>
+<script src="/app.js"></script>
+</body></html>
